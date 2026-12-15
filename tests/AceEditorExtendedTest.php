@@ -1,6 +1,7 @@
 <?php
 
 use Iperamuna\FilamentAceEditor\AceEditor;
+use Iperamuna\FilamentAceEditor\AceEditorEntry;
 use Livewire\Component;
 
 it('can set defaultReadOnly based on record existence', function () {
@@ -107,4 +108,45 @@ it('defaultReadOnly can be disabled completely', function () {
         ->defaultReadOnly(false);
 
     expect($component->isDefaultReadOnly())->toBeFalse();
+});
+
+it('can evaluate closures for mode, theme, height, minLines, and maxLines', function () {
+    $field = AceEditor::make('code')
+        ->mode(fn () => 'yaml')
+        ->theme(fn () => 'dracula')
+        ->height(fn () => '420px')
+        ->minLines(fn () => 12)
+        ->maxLines(fn () => 40);
+
+    expect($field->getMode())->toBe('yaml')
+        ->and($field->getTheme())->toBe('dracula')
+        ->and($field->getHeight())->toBe('420px')
+        ->and($field->getMinLines())->toBe(12)
+        ->and($field->getMaxLines())->toBe(40);
+
+    $entry = AceEditorEntry::make('code')
+        ->mode(fn () => 'php')
+        ->theme(fn () => 'github')
+        ->minLines(fn () => 8)
+        ->maxLines(fn () => 24);
+
+    expect($entry->getMode())->toBe('php')
+        ->and($entry->getTheme())->toBe('github')
+        ->and($entry->getMinLines())->toBe(8)
+        ->and($entry->getMaxLines())->toBe(24);
+});
+
+it('can detect mode from filenames', function () {
+    expect(AceEditor::detectModeFromFilename('deploy.sh'))->toBe('sh')
+        ->and(AceEditor::detectModeFromFilename('routes/web.php'))->toBe('php')
+        ->and(AceEditor::detectModeFromFilename('docker-compose.yml'))->toBe('yaml')
+        ->and(AceEditor::detectModeFromFilename('package.json'))->toBe('json')
+        ->and(AceEditor::detectModeFromFilename('Dockerfile'))->toBe('dockerfile')
+        ->and(AceEditor::detectModeFromFilename('nginx.conf'))->toBe('nginx')
+        ->and(AceEditor::detectModeFromFilename(null))->toBe('sh');
+});
+
+it('uses updated ace cdn release in config', function () {
+    expect(config('filament-ace-editor.base_url'))
+        ->toBe('https://cdnjs.cloudflare.com/ajax/libs/ace/1.45.2');
 });

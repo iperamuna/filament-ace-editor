@@ -2,25 +2,26 @@
 
 namespace Iperamuna\FilamentAceEditor;
 
+use Closure;
 use Filament\Infolists\Components\Entry;
 
 class AceEditorEntry extends Entry
 {
     protected string $view = 'filament-ace-editor::ace-editor-entry';
 
-    protected string $mode = 'sh';
+    protected string|Closure $mode = 'sh';
 
-    protected string $theme = 'monokai';
+    protected string|Closure $theme = 'monokai';
 
-    protected int $minLines = 15;
+    protected int|Closure $minLines = 15;
 
-    protected int $maxLines = 50;
+    protected int|Closure $maxLines = 50;
 
     protected array $options = [];
 
     protected array $extensions = [];
 
-    public function mode(string $mode): static
+    public function mode(string|Closure $mode): static
     {
         $this->mode = $mode;
 
@@ -50,21 +51,21 @@ class AceEditorEntry extends Entry
         return $this;
     }
 
-    public function theme(string $theme): static
+    public function theme(string|Closure $theme): static
     {
         $this->theme = $theme;
 
         return $this;
     }
 
-    public function minLines(int $lines): static
+    public function minLines(int|Closure $lines): static
     {
         $this->minLines = $lines;
 
         return $this;
     }
 
-    public function maxLines(int $lines): static
+    public function maxLines(int|Closure $lines): static
     {
         $this->maxLines = $lines;
 
@@ -73,22 +74,22 @@ class AceEditorEntry extends Entry
 
     public function getMode(): string
     {
-        return $this->mode;
+        return (string) $this->evaluate($this->mode);
     }
 
     public function getTheme(): string
     {
-        return $this->theme;
+        return (string) $this->evaluate($this->theme);
     }
 
     public function getMinLines(): int
     {
-        return $this->minLines;
+        return (int) $this->evaluate($this->minLines);
     }
 
     public function getMaxLines(): int
     {
-        return $this->maxLines;
+        return (int) $this->evaluate($this->maxLines);
     }
 
     public function getOptions(): array

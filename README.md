@@ -11,7 +11,7 @@ A powerful Ace Editor implementation for Filament v5 Forms and Infolists with sy
 ## Requirements
 
 - PHP 8.2+
-- Laravel 12.x
+- Laravel 12.x / 13.x
 - Filament 5.x
 
 ## Installation

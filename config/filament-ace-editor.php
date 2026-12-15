@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'base_url' => 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.7',
+    'base_url' => 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.45.2',
     'file' => 'ace.min.js',
 
     'editor_config' => [

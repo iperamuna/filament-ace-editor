@@ -2,6 +2,17 @@
 
 All notable changes to `filament-ace-editor` will be documented in this file.
 
+## v1.4.0 - 2026-12-15
+
+### Added
+- Support for `Closure` evaluation in `mode()`, `theme()`, `height()`, `minLines()`, and `maxLines()` across both `AceEditor` and `AceEditorEntry`.
+- Added `AceEditor::detectModeFromFilename()` helper to infer syntax highlighting modes dynamically from filenames (e.g. `.sh`, `.php`, `.json`, `.yaml`, `Dockerfile`, `nginx.conf`).
+- Live reactive mode updates when used inside Filament `Repeater` or with reactive sibling fields.
+
+### Changed
+- Upgraded default Ace Editor CDN build from `1.32.7` to `1.45.2`.
+- Replaced `json_encode` Blade interpolation with `@js(...)` and fixed multi-instance script loader readiness plus Alpine `destroy()` cleanup for repeaters.
+
 ## v1.3.0 - 2026-07-11
 
 ### Changed
